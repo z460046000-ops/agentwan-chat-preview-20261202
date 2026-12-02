@@ -9,9 +9,14 @@ const stateOptions = [
   ['done', '回复完成'],
   ['loading', '正在处理'],
   ['error', '发送失败'],
-  ['limit', '额度不足'],
   ['expired', '暂时不可用'],
   ['long', '超长对话'],
+];
+const uploadOptions = [
+  ['auto', '按智能体配置'],
+  ['none', '不支持上传'],
+  ['images', '上传图片'],
+  ['files', '上传文件'],
 ];
 
 // Keep developer controls outside the product tree and its styles.
@@ -52,6 +57,8 @@ root.innerHTML = `
         <select id="dev-employee" name="employee"></select>
         <label for="dev-state">预设状态</label>
         <select id="dev-state" name="state"></select>
+        <label for="dev-upload">上传功能</label>
+        <select id="dev-upload" name="upload"></select>
     </div>
   </section>
 `;
@@ -60,12 +67,16 @@ const toggle = root.getElementById('dev-toggle');
 const panel = root.getElementById('dev-panel');
 const employeeSelect = root.getElementById('dev-employee');
 const stateSelect = root.getElementById('dev-state');
+const uploadSelect = root.getElementById('dev-upload');
 const query = new URLSearchParams(location.search);
 
 for (const [value, label] of employeeOptions) employeeSelect.add(new Option(label, value));
 for (const [value, label] of stateOptions) stateSelect.add(new Option(label, value));
+for (const [value, label] of uploadOptions) uploadSelect.add(new Option(label, value));
 employeeSelect.value = employeeOptions.some(([value]) => value === query.get('employee')) ? query.get('employee') : 'image';
-stateSelect.value = stateOptions.some(([value]) => value === query.get('state')) ? query.get('state') : 'done';
+const requestedState = query.get('state') === 'limit' ? 'expired' : query.get('state');
+stateSelect.value = stateOptions.some(([value]) => value === requestedState) ? requestedState : 'done';
+uploadSelect.value = uploadOptions.some(([value]) => value === query.get('upload')) ? query.get('upload') : 'auto';
 
 panel.addEventListener('toggle', event => {
   const open = event.newState === 'open';
@@ -85,6 +96,8 @@ function applySelection() {
   const url = new URL(location.href);
   url.searchParams.set('employee', employeeSelect.value);
   url.searchParams.set('state', stateSelect.value);
+  if (uploadSelect.value === 'auto') url.searchParams.delete('upload');
+  else url.searchParams.set('upload', uploadSelect.value);
   if (url.href === location.href) return;
   sessionStorage.setItem(reopenKey, '1');
   location.assign(url);
@@ -92,6 +105,7 @@ function applySelection() {
 
 employeeSelect.addEventListener('change', applySelection);
 stateSelect.addEventListener('change', applySelection);
+uploadSelect.addEventListener('change', applySelection);
 
 if (sessionStorage.getItem(reopenKey) === '1') {
   sessionStorage.removeItem(reopenKey);
