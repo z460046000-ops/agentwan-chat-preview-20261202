@@ -1,0 +1,21 @@
+body.has-sidebar{display:flex;gap:0;padding:0}
+body.has-sidebar .app{flex:1;min-width:0;margin:18px 18px 18px 0}
+body.has-sidebar .app>header{justify-content:flex-end}
+.chat-sidebar{overflow-y:auto;width:328px;flex:0 0 328px;height:100dvh;min-height:0;padding:44px 24px 70px;display:flex;flex-direction:column;background:#f2f2f2;color:var(--ink)}
+.sidebar-brand{min-height:40px;flex-shrink:0}
+.sidebar-brand .identity{gap:12px}
+.sidebar-brand .identity img{width:36px;height:36px;border-radius:10px}
+.sidebar-brand .identity h1{font-size:18px;overflow:hidden;text-overflow:ellipsis}
+.new-conversation{display:flex;align-items:center;gap:11px;width:100%;min-height:52px;margin:20px 0 28px;padding:12px 14px;border-radius:12px;background:#fff;color:#25282d;font-size:16px;text-align:left;flex-shrink:0}
+.new-conversation:hover{background:#e9e9e9}
+.new-conversation svg{width:21px;height:21px;stroke-width:1.75}
+.sidebar-history-label{margin:0 12px 10px;color:#666c74;font-size:13px;font-weight:400;line-height:1.5;white-space:nowrap;flex-shrink:0}
+.sidebar-history{min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#d3d6da transparent}
+.history-item{display:block;width:100%;margin:3px 0;padding:13px 12px;overflow:hidden;text-overflow:ellipsis;text-align:left;border-radius:11px;color:#30343a;font-size:14px;line-height:22px;white-space:nowrap}
+.history-item:hover,.history-item[aria-current="page"]{background:#e5e5e5}
+body.dark .chat-sidebar{background:#1c1f23}
+body.dark .new-conversation{background:#2d3239;color:var(--ink)}
+body.dark .new-conversation:hover,body.dark .history-item:hover,body.dark .history-item[aria-current="page"]{background:#343a42}
+body.dark .history-item{color:var(--ink)}
+body.dark .sidebar-history-label{color:#a3a9b2}
+@media(max-height:200px){body.has-sidebar .app{height:100dvh;margin-block:0;border-radius:0}}
